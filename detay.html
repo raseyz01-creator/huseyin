@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>BursaBilet | Etkinlik Detayı</title>
+    <style>
+        /* TEMEL AYARLAR */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+        body { background-color: #f8f9fa; color: #333; line-height: 1.6; }
+        
+        /* ÜST MENÜ */
+        .ust-cubuk { background: #fff; height: 70px; padding: 0 5%; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #eee; position: sticky; top: 0; z-index: 100; }
+        .logo { color: #ff385c; font-size: 26px; font-weight: bold; text-decoration: none; }
+        .geri-link { text-decoration: none; color: #666; font-weight: bold; }
+
+        /* ANA YAPI */
+        .ana-kapsayici { width: 90%; max-width: 1200px; margin: 30px auto; display: block; }
+        
+        /* SOL TARAF (Geniş alan) */
+        .sol-icerik { width: 65%; float: left; padding-right: 25px; }
+        
+        /* SAĞ TARAF (Bilet ve Konum) */
+        .sag-icerik { width: 35%; float: left; }
+
+        /* GÖRSEL VE BİLGİLER */
+        .etkinlik-resmi { width: 100%; height: 450px; border-radius: 20px; object-fit: cover; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .bilgi-kutusu { background: #fff; padding: 30px; border-radius: 20px; margin-top: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .kategori-yazisi { color: #ff385c; font-weight: bold; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
+        .baslik-yazisi { font-size: 36px; margin: 10px 0; color: #1a1a1a; }
+        .aciklama { color: #555; font-size: 17px; margin-bottom: 25px; }
+
+        /* MÜZİK ALANI - FERAH VE GENİŞ */
+        .muzik-alani { background: #1a1a1a; color: white; padding: 30px; border-radius: 20px; margin-top: 25px; }
+        .muzik-alani h3 { margin-bottom: 20px; border-left: 4px solid #ff385c; padding-left: 15px; }
+        .sarki-satiri { margin-bottom: 20px; padding: 15px; background: #2b2b2b; border-radius: 12px; }
+        .sarki-satiri label { display: block; margin-bottom: 12px; font-weight: 500; font-size: 18px; color: #eee; }
+        audio { width: 100%; height: 40px; filter: invert(100%) hue-rotate(180deg) brightness(1.5); } /* Siyah temada audio görünürlüğü */
+
+        /* BİLET KARTI */
+        .bilet-karti { background: #fff; border-radius: 20px; border: 1px solid #eee; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.08); margin-bottom: 25px; }
+        .fiyat-bolumu { background: linear-gradient(45deg, #ff385c, #ff5a5f); color: white; padding: 35px; text-align: center; }
+        .fiyat-bolumu p { font-size: 14px; opacity: 0.9; }
+        .fiyat-bolumu h2 { font-size: 42px; margin-top: 5px; }
+        .satin-al-butonu { width: 90%; margin: 20px 5%; padding: 18px; background: #1a1a1a; color: white; border: none; border-radius: 12px; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .satin-al-butonu:hover { background: #ff385c; transform: translateY(-2px); }
+        
+        .kurallar-kutusu { padding: 20px; background: #fffcfc; border-top: 1px solid #eee; font-size: 13px; color: #777; }
+
+        /* KONUM KUTUSU (BOŞLUĞU DOLDURAN) */
+        .konum-kutusu { background: #fff; padding: 25px; border-radius: 20px; border: 1px solid #eee; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .harita-resmi { width: 100%; height: 180px; border-radius: 12px; object-fit: cover; margin: 15px 0; }
+
+        /* TEMİZLEME */
+        .temizle { clear: both; }
+    </style>
+</head>
+<body>
+
+    <div class="ust-cubuk">
+        <a href="index.html" class="logo">BursaBilet</a>
+        <a href="index.html" class="geri-link">← Etkinliklere Dön</a>
+    </div>
+
+    <div class="ana-kapsayici">
+        <div class="sol-icerik">
+            <img src="" id="etkinlikResmi" class="etkinlik-resmi">
+            <div class="bilgi-kutusu">
+                <span id="etkinlikTuru" class="kategori-yazisi"></span>
+                <h1 id="etkinlikBasligi" class="baslik-yazisi">Yükleniyor...</h1>
+                <p id="etkinlikHakkinda" class="aciklama"></p>
+                
+                <div id="muzikListesi"></div>
+            </div>
+        </div>
+
+        <div class="sag-icerik">
+            <div class="bilet-karti">
+                <div class="fiyat-bolumu">
+                    <p>BAŞLAYAN FİYAT</p>
+                    <h2 id="etkinlikFiyati">0 TL</h2>
+                </div>
+                <button class="satin-al-butonu" onclick="alert('Ödeme sayfasına yönlendiriliyorsunuz...')">BİLET AL</button>
+                <div class="kurallar-kutusu">
+                    <b style="color:#333">Etkinlik Kuralları:</b><br><br>
+                    • 18 yaş sınırı vardır.<br>
+                    • Satılan biletlerde iade/iptal yapılamaz.<br>
+                    • Organizatör uygun görmediği kişileri almama hakkına sahiptir.
+                </div>
+            </div>
+
+            <div class="konum-kutusu">
+                <b style="font-size: 18px;">Etkinlik Mekanı</b>
+                <img src="konum.png" class="harita-resmi">
+                <p style="font-weight: bold; color: #333;">Bursa Kültürpark Açıkhava</p>
+                <p style="font-size: 14px; color: #888; margin-top: 5px;">Gaziakdemir, Çekirge Cd. No:6, Osmangazi/Bursa</p>
+            </div>
+        </div>
+
+        <div class="temizle"></div>
+    </div>
+
+    <img src="" id="etkinlikResmi" class="etkinlik-resmi">
+</div>
+    <script>
+        // 1. EKSİKSİZ 15 SANATÇI LİSTESİ
+        var sanatcilar = [
+            { ad: "Duman", tur: "Rock", fiyat: "2450 TL", resim: "Medya/duman.jpg", bilgi: "Duman Bursa'da sahne alıyor!", sarkilar: ["Aman Aman", "Seni Kendime Sakladım"] },
+            { ad: "Dolu Kadehi Ters Tut", tur: "Alternatif", fiyat: "1850 TL", resim: "Medya/dktt.jpg", bilgi: "Yerli sahnenin en başarılı ikilisi.", sarkilar: ["Gitme", "Madem"] },
+            { ad: "Skapova", tur: "Punk Rock", fiyat: "900 TL", resim: "Medya/skapova.jpg", bilgi: "Gençlerin sevgilisi Skapova Bursa'da.", sarkilar: ["Vazgeçtim"] },
+            { ad: "Hayko Cepkin", tur: "Rock", fiyat: "1250 TL", resim: "Medya/hayko.jpg", bilgi: "Sıradışı bir performans gecesi.", sarkilar: ["Fırtınam"] },
+            { ad: "Sertab Erener", tur: "Pop", fiyat: "1100 TL", resim: "Medya/sertaberener.jpg", bilgi: "Diva Sertab muazzam sesiyle Bursa'da.", sarkilar: ["Yalnızlık"] },
+            { ad: "Athena", tur: "Ska-Punk", fiyat: "1100 TL", resim: "Medya/athena.png", bilgi: "Athena ile yerinde duramayan bir gece.", sarkilar: ["Holigan", "Ben Böyleyim"] },
+            { ad: "Vega", tur: "Rock", fiyat: "1050 TL", resim: "Medya/vega.webp", bilgi: "Vega uzun bir aradan sonra sahnede.", sarkilar: ["Bu Sabahların"] },
+            { ad: "Adamlar", tur: "Alternatif", fiyat: "1350 TL", resim: "Medya/adamlarr.webp", bilgi: "Eğlenceli müzikleriyle Adamlar geliyor.", sarkilar: ["Zombi", "Koca Yaşlı"] },
+            { ad: "Şebnem Ferah", tur: "Rock", fiyat: "2950 TL", resim: "Medya/şebnem.jpg", bilgi: "Rock müziğin kraliçesi geri dönüyor.", sarkilar: ["Sil Baştan", "Mayın Tarlası"] },
+            { ad: "maNga", tur: "Nu-Metal", fiyat: "1850 TL", resim: "Medya/manga.jpg", bilgi: "maNga ile Bursa rock rüzgarı.", sarkilar: ["Beni Benimle", "Cevapsız Sorular"] },
+            { ad: "Pilli Bebek", tur: "Blues-Rock", fiyat: "1650 TL", resim: "Medya/pillibebek.png", bilgi: "Behzat Ç. müzikleri eşliğinde.", sarkilar: ["Haram Geceler"] },
+            { ad: "Mor ve Ötesi", tur: "Rock", fiyat: "1850 TL", resim: "Medya/mv.webp", bilgi: "Mor ve Ötesi Açıkhava'da.", sarkilar: ["Bir Derdim Var", "Cambaz"] },
+            { ad: "Emre Aydın", tur: "Pop-Rock", fiyat: "1350 TL", resim: "Medya/emreaydın.jpg", bilgi: "Melankolik şarkıların efendisi.", sarkilar: ["Hoşçakal", "Buralar Yalan"] },
+            { ad: "Barış Akarsu", tur: "Rock", fiyat: "900 TL", resim: "Medya/barisakarsu.jpg", bilgi: "Barış Akarsu anısına saygı gecesi.", sarkilar: ["Islak Islak"] },
+            { ad: "Yüzyüzeyken Konuşuruz", tur: "Indie", fiyat: "1100 TL", resim: "Medya/yzyz.jpg", bilgi: "Kaan Boşnak ve ekibi Bursa'da.", sarkilar: ["Dinle Beni Bi", "Bodrum"] }
+        ];
+
+        // 2. URL'DEN ID ALMA
+        var parametreler = new URLSearchParams(window.location.search);
+        var id = parametreler.get('id');
+
+        // 3. EKRANI DOLDURMA
+        if (id !== null && sanatcilar[id]) {
+            var secilen = sanatcilar[id];
+
+            // Metinleri ve Resmi Değiştir (Burası en bildiğin yöntem)
+            document.getElementById('etkinlikBasligi').innerText = secilen.ad;
+            document.getElementById('etkinlikTuru').innerText = secilen.tur;
+            document.getElementById('etkinlikFiyati').innerText = secilen.fiyat;
+            document.getElementById('etkinlikHakkinda').innerText = secilen.bilgi;
+            document.getElementById('etkinlikResmi').src = secilen.resim;
+
+            // Şarkıları Döngüyle Oluştur
+            var sarkiHtml = "<h3>Konser Öncesi Dinle</h3>";
+            for (var i = 0; i < secilen.sarkilar.length; i++) {
+                var sarkiAdi = secilen.sarkilar[i];
+                sarkiHtml = sarkiHtml + 
+                    '<div class="sarki-satiri">' +
+                        '<label>' + sarkiAdi + '</label>' +
+                        '<audio controls src="Medya/muzik.mp3"></audio>' +
+                    '</div>';
+            }
+            
+            // Müzik listesini siyah kutunun içine bas
+            var muzikKutusu = document.getElementById('muzikListesi');
+            muzikKutusu.className = "muzik-alani";
+            muzikKutusu.innerHTML = sarkiHtml;
+
+        } else {
+            // Hatalı ID durumunda
+            document.body.innerHTML = "<h1 style='text-align:center; margin-top:50px;'>Üzgünüz, sanatçı bulunamadı!</h1>";
+        }
+    
+    </script>
+</body>
+</html>
